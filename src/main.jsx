@@ -35,7 +35,7 @@ const wallets = [
   "fn1e0af73984d62bce132f598642beb42a6a484cdc2",
   "fn1b8291aa54f30bc6482938ea886df540119aac53b",
 ];
-const ca = "BNRA5VFv769VGtb3Yw71Dcfs5dv56kaomtwiXcWMpump";
+const ca = "JWD8B7B8dV9NjRKRwK8JTrAQUgxvqVGJhURm4sDpump";
 
 function CopyValue({ value, token = false }) {
   const [done, setDone] = useState(false);
