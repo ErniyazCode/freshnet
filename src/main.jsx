@@ -110,7 +110,7 @@ function Chain({ height, step, paused, toggle }) {
         </h2>
         <button onClick={toggle}>
           <i className={paused ? "off" : ""} />
-          {paused ? "Resume" : "Pause"} {paused ? <Play /> : <Pause />}
+          {paused ? "Resume" : "Live"} {paused ? <Play /> : <Pause />}
         </button>
       </div>
       <div className="belt">
@@ -554,9 +554,10 @@ function Finder({ height, close }) {
     </dialog>
   );
 }
-const freshnetUrl = "https://freshnet.pro";
+const previews = { Freshnet: "https://freshnet.pro", Solscan: "https://solscan.io/account/JWD8B7B8dV9NjRKRwK8JTrAQUgxvqVGJhURm4sDpump" };
 
-function FreshnetPreview({ close }) {
+function SitePreview({ name, close }) {
+  const url = previews[name];
   const dialog = React.useRef(null);
   useEffect(() => {
     dialog.current.showModal();
@@ -566,22 +567,22 @@ function FreshnetPreview({ close }) {
     <dialog
       ref={dialog}
       className="freshnet"
-      aria-label="Freshnet"
+      aria-label={name}
       onClose={close}
       onClick={(event) => {
         if (event.target === dialog.current) dialog.current.close();
       }}
     >
       <div className="freshnet-bar">
-        <a href={freshnetUrl} target="_blank" rel="noopener noreferrer"
-          aria-label="Open Freshnet in a new tab" title="Open in new tab">
+        <a href={url} target="_blank" rel="noopener noreferrer"
+          aria-label={"Open " + name + " in a new tab"} title="Open in new tab">
           <ArrowUpRight size={19} />
         </a>
-        <button aria-label="Close Freshnet" title="Back to Flashnet" onClick={() => dialog.current.close()}>
+        <button aria-label={"Close " + name} title="Back to Flashnet" onClick={() => dialog.current.close()}>
           <X size={20} />
         </button>
       </div>
-      <iframe title="Freshnet" src={freshnetUrl} />
+      <iframe title={name} src={url} />
     </dialog>
   );
 }
@@ -795,7 +796,7 @@ function App() {
               <br />
               Your wallet checks one signature.
             </p>
-            <button className="primary" aria-haspopup="dialog" onClick={() => setPreview(true)}>
+            <button className="primary" aria-haspopup="dialog" onClick={() => setPreview("Freshnet")}>
               <Globe /> Freshnet
             </button>
             <div className="contract">
@@ -813,16 +814,19 @@ function App() {
       <footer>
         {brand}
         <a
-          href="https://solscan.io/account/JWD8B7B8dV9NjRKRwK8JTrAQUgxvqVGJhURm4sDpump"
-          target="_blank"
-          rel="noopener noreferrer"
+          href={previews.Solscan}
+          aria-haspopup="dialog"
+          onClick={(event) => {
+            event.preventDefault();
+            setPreview("Solscan");
+          }}
         >
           Autonomously funded by $FRESHNET
         </a>
         <a href="#analytics">Analytics</a>
       </footer>
       {search && <Finder height={height} close={() => find(false)} />}
-      {preview && <FreshnetPreview close={() => setPreview(false)} />}
+      {preview && <SitePreview name={preview} close={() => setPreview(false)} />}
     </>
   );
 }
