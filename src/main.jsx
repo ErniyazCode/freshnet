@@ -574,14 +574,11 @@ function FreshnetPreview({ close }) {
       }}
     >
       <div className="freshnet-bar">
-        <Globe size={20} color="var(--hot)" />
-        freshnet.pro
         <a href={freshnetUrl} target="_blank" rel="noopener noreferrer"
           aria-label="Open Freshnet in a new tab" title="Open in new tab">
-          <span>Open in new tab</span>
           <ArrowUpRight size={19} />
         </a>
-        <button aria-label="Close Freshnet" onClick={() => dialog.current.close()}>
+        <button aria-label="Close Freshnet" title="Back to Flashnet" onClick={() => dialog.current.close()}>
           <X size={20} />
         </button>
       </div>
