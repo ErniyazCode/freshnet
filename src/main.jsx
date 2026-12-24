@@ -19,7 +19,6 @@ import "@fontsource/manrope/400.css";
 import "@fontsource/manrope/600.css";
 import "@fontsource/manrope/700.css";
 import "./style.css";
-import logo from "./logo.png";
 
 const nav = {
   home: "Overview",
@@ -633,7 +632,6 @@ function App() {
   const tx = transfers(n)[+index];
   const brand = (
     <a className="brand" href="#home">
-      <img src={logo} />
       Flashnet
     </a>
   );
@@ -814,7 +812,13 @@ function App() {
       <main key={hash}>{body}</main>
       <footer>
         {brand}
-        <a href="#about">Data sources ↗</a>
+        <a
+          href="https://solscan.io/account/JWD8B7B8dV9NjRKRwK8JTrAQUgxvqVGJhURm4sDpump"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Autonomously funded by $FRESHNET
+        </a>
         <a href="#analytics">Analytics</a>
       </footer>
       {search && <Finder height={height} close={() => find(false)} />}
