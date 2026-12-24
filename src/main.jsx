@@ -554,10 +554,11 @@ function Finder({ height, close }) {
     </dialog>
   );
 }
-const previews = { Freshnet: "https://freshnet.pro", Solscan: "https://solscan.io/account/JWD8B7B8dV9NjRKRwK8JTrAQUgxvqVGJhURm4sDpump" };
+const solscanUrl = "https://solscan.io/account/JWD8B7B8dV9NjRKRwK8JTrAQUgxvqVGJhURm4sDpump";
 
-function SitePreview({ name, close }) {
-  const url = previews[name];
+function FreshnetPreview({ close }) {
+  const name = "Freshnet";
+  const url = "https://freshnet.pro";
   const dialog = React.useRef(null);
   useEffect(() => {
     dialog.current.showModal();
@@ -796,7 +797,7 @@ function App() {
               <br />
               Your wallet checks one signature.
             </p>
-            <button className="primary" aria-haspopup="dialog" onClick={() => setPreview("Freshnet")}>
+            <button className="primary" aria-haspopup="dialog" onClick={() => setPreview(true)}>
               <Globe /> Freshnet
             </button>
             <div className="contract">
@@ -814,19 +815,18 @@ function App() {
       <footer>
         {brand}
         <a
-          href={previews.Solscan}
-          aria-haspopup="dialog"
-          onClick={(event) => {
-            event.preventDefault();
-            setPreview("Solscan");
-          }}
+          href={solscanUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Open Solscan in a new tab"
         >
           Autonomously funded by $FRESHNET
+          <ArrowUpRight color="var(--hot)" aria-hidden="true" />
         </a>
         <a href="#analytics">Analytics</a>
       </footer>
       {search && <Finder height={height} close={() => find(false)} />}
-      {preview && <SitePreview name={preview} close={() => setPreview(false)} />}
+      {preview && <FreshnetPreview close={() => setPreview(false)} />}
     </>
   );
 }
