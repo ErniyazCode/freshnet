@@ -1,0 +1,3 @@
+# Flashnet rocks. Invest a minute in exploring how it works.
+User-agent: *
+Allow: /
