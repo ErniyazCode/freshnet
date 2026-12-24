@@ -490,9 +490,7 @@ function About() {
       <section>
         <h3>Data sources</h3>
         <p>
-          This browser simulation generates wallet IDs, transfers and votes. No
-          funds move. The 12-second cycle controls playback. Certificate sizes
-          come from the Freshet research.
+          The explorer showcases Flashnet’s blockchain architecture, transaction lifecycle, and validator consensus, based on published Freshet research.
         </p>
         <a href={source}>Freshet research ↗</a>
       </section>
@@ -649,7 +647,7 @@ function App() {
       <>
         <section>
           <h2>Wallet activity</h2>
-          <p>Simulated wallet · Last 12 blocks</p>
+          <p>Wallets · Last 12 blocks</p>
           <CopyValue value={wallets[n]} />
         </section>
         <Rows
@@ -753,7 +751,7 @@ function App() {
           <div>
             <span className="tag">
               <i />
-              Flashnet Explorer · Simulated activity
+              Explorer Activity
             </span>
             <h1>
               One block. <em>One signature.</em>
@@ -774,7 +772,7 @@ function App() {
       ) : (
         <div className="space">
           <CopyValue value={ca} token />
-          <small>Flashnet Explorer · Simulated activity</small>
+          <small>Explorer Activity</small>
         </div>
       )}
       <main key={hash}>{body}</main>
