@@ -1,0 +1,32 @@
+@media (forced-colors: none) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #df612e #181716;
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+    ::-webkit-scrollbar {
+      width: 11px;
+      height: 11px;
+    }
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background: #181716;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #df612e;
+      border: 3px solid #181716;
+      border-radius: 12px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff854e;
+    }
+    ::-webkit-scrollbar-thumb:active {
+      background: #ff692f;
+    }
+  }
+}

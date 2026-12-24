@@ -9,6 +9,8 @@ import {
   X,
   Check,
   Layers,
+  Globe,
+  ArrowUpRight,
   Activity,
   Copy,
 } from "lucide-react";
@@ -552,7 +554,43 @@ function Finder({ height, close }) {
     </dialog>
   );
 }
+const freshnetUrl = "https://freshnet.pro";
+
+function FreshnetPreview({ close }) {
+  const dialog = React.useRef(null);
+  useEffect(() => {
+    dialog.current.showModal();
+  }, []);
+
+  return (
+    <dialog
+      ref={dialog}
+      className="freshnet"
+      aria-label="Freshnet"
+      onClose={close}
+      onClick={(event) => {
+        if (event.target === dialog.current) dialog.current.close();
+      }}
+    >
+      <div className="freshnet-bar">
+        <Globe size={20} color="var(--hot)" />
+        freshnet.pro
+        <a href={freshnetUrl} target="_blank" rel="noopener noreferrer"
+          aria-label="Open Freshnet in a new tab" title="Open in new tab">
+          <span>Open in new tab</span>
+          <ArrowUpRight size={19} />
+        </a>
+        <button aria-label="Close Freshnet" onClick={() => dialog.current.close()}>
+          <X size={20} />
+        </button>
+      </div>
+      <iframe title="Freshnet" src={freshnetUrl} />
+    </dialog>
+  );
+}
+
 function App() {
+  const [preview, setPreview] = useState(false);
   const [hash, setHash] = useState(location.hash);
   const [menu, open] = useState(false);
   const [search, find] = useState(false);
@@ -569,7 +607,7 @@ function App() {
       window.scrollTo(0, 0);
     };
     const shortcut = (e) => {
-      if (e.key === "/" && !search) {
+      if (e.key === "/" && !search && !document.querySelector("dialog[open]")) {
         e.preventDefault();
         find(true);
       }
@@ -761,9 +799,9 @@ function App() {
               <br />
               Your wallet checks one signature.
             </p>
-            <a className="primary" href="#blocks">
-              <Layers /> Explore blocks
-            </a>
+            <button className="primary" aria-haspopup="dialog" onClick={() => setPreview(true)}>
+              <Globe /> Freshnet
+            </button>
             <div className="contract">
               <CopyValue value={ca} token />
             </div>
@@ -782,6 +820,7 @@ function App() {
         <a href="#analytics">Analytics</a>
       </footer>
       {search && <Finder height={height} close={() => find(false)} />}
+      {preview && <FreshnetPreview close={() => setPreview(false)} />}
     </>
   );
 }
